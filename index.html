@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agro Forte · Futuro Sustentável</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sage:    #B7C9A8;
+    --sage-lt: #DFF0D2;
+    --sage-dk: #6E8E60;
+    --cream:   #F5EFE0;
+    --cream2:  #EDE5CF;
+    --peach:   #F2C8A5;
+    --peach-lt:#FAE4CC;
+    --sky:     #A8C8D8;
+    --sky-lt:  #D4EAF4;
+    --amber:   #E8C46A;
+    --amber-lt:#FAE8B0;
+    --text:    #2E3520;
+    --text-md: #4E5E3A;
+    --text-lt: #7A8C6A;
+    --white:   #FDFAF4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(245,239,224,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--cream2);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--sage-dk); letter-spacing: .02em; }
+  .nav-logo span { font-style: italic; color: var(--text); }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a { text-decoration: none; color: var(--text-md); font-size: .9rem; font-weight: 500; letter-spacing: .04em; transition: color .2s; }
+  nav ul a:hover { color: var(--sage-dk); }
+  .nav-cta {
+    background: var(--sage-dk); color: var(--white) !important;
+    padding: .5rem 1.4rem; border-radius: 100px;
+    transition: background .2s, transform .15s !important;
+  }
+  .nav-cta:hover { background: var(--text) !important; transform: scale(1.04); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    padding: 7rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg-shapes {
+    position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  }
+  .hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: .45;
+  }
+  .blob1 { width: 480px; height: 480px; background: var(--sage-lt); top: -80px; right: -60px; }
+  .blob2 { width: 340px; height: 340px; background: var(--peach-lt); bottom: 40px; left: 30%; }
+  .blob3 { width: 220px; height: 220px; background: var(--amber-lt); top: 30%; left: -40px; }
+
+  .hero-text { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--sage-lt); color: var(--sage-dk);
+    padding: .4rem 1rem; border-radius: 100px; font-size: .8rem; font-weight: 500;
+    letter-spacing: .08em; text-transform: uppercase;
+    margin-bottom: 1.6rem;
+  }
+  .hero-tag::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--sage-dk); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.3)} }
+
+  .hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+    line-height: 1.12;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+  }
+  .hero-text h1 em { font-style: italic; color: var(--sage-dk); }
+  .hero-text p {
+    font-size: 1.1rem; line-height: 1.75;
+    color: var(--text-md); max-width: 480px;
+    margin-bottom: 2.4rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--sage-dk); color: var(--white);
+    padding: .85rem 2rem; border-radius: 100px;
+    font-weight: 500; font-size: .95rem; text-decoration: none;
+    transition: background .2s, transform .15s;
+    box-shadow: 0 4px 18px rgba(110,142,96,.25);
+  }
+  .btn-primary:hover { background: var(--text); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent; color: var(--text);
+    padding: .85rem 2rem; border-radius: 100px;
+    font-weight: 500; font-size: .95rem; text-decoration: none;
+    border: 1.5px solid var(--cream2);
+    transition: border-color .2s, background .2s;
+  }
+  .btn-secondary:hover { border-color: var(--sage-dk); background: var(--sage-lt); }
+
+  /* hero illustration */
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-illustration { width: 100%; max-width: 520px; animation: float 5s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+
+  /* ── NUMBERS ── */
+  #numbers {
+    background: var(--sage-dk);
+    padding: 3rem 4rem;
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 1rem;
+  }
+  .num-card { text-align: center; padding: 1.5rem; }
+  .num-card .value { font-family:'Playfair Display',serif; font-size: 2.8rem; color: var(--amber); font-weight: 700; }
+  .num-card .label { font-size: .85rem; color: rgba(255,255,255,.7); letter-spacing: .06em; margin-top: .3rem; }
+
+  /* ── ABOUT ── */
+  #sobre {
+    padding: 7rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .section-tag {
+    display: inline-block;
+    font-size: .75rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--sage-dk); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    line-height: 1.2;
+    margin-bottom: 1.4rem;
+  }
+  .section-title em { font-style: italic; color: var(--sage-dk); }
+  .section-body { color: var(--text-md); line-height: 1.8; font-size: 1rem; }
+  .about-features { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .feat-row {
+    display: flex; align-items: flex-start; gap: 1rem;
+    background: var(--white); border-radius: 14px; padding: 1rem 1.2rem;
+    border: 1px solid var(--cream2);
+    transition: box-shadow .2s;
+  }
+  .feat-row:hover { box-shadow: 0 6px 24px rgba(110,142,96,.12); }
+  .feat-icon {
+    width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .feat-icon.green { background: var(--sage-lt); }
+  .feat-icon.peach { background: var(--peach-lt); }
+  .feat-icon.sky   { background: var(--sky-lt); }
+  .feat-text strong { display: block; font-size: .9rem; color: var(--text); margin-bottom: .2rem; }
+  .feat-text span { font-size: .83rem; color: var(--text-lt); line-height: 1.5; }
+
+  .about-visual { position: relative; }
+  .about-card-main {
+    background: var(--sage-lt); border-radius: 24px;
+    aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .about-card-badge {
+    position: absolute; bottom: -1rem; right: -1rem;
+    background: var(--white); border-radius: 14px; padding: 1rem 1.2rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,.08);
+    border: 1px solid var(--cream2);
+    font-size: .85rem; font-weight: 500; color: var(--text);
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .about-card-badge .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sage-dk); }
+
+  /* ── PILARES ── */
+  #pilares { padding: 7rem 4rem; background: var(--cream2); }
+  .pilares-header { text-align: center; max-width: 600px; margin: 0 auto 4rem; }
+  .pilares-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .pilar-card {
+    background: var(--white); border-radius: 20px; padding: 2rem;
+    border: 1px solid rgba(110,142,96,.15);
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: transform .2s, box-shadow .2s;
+    position: relative; overflow: hidden;
+  }
+  .pilar-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    border-radius: 20px 20px 0 0;
+  }
+  .pilar-card.green::before  { background: var(--sage-dk); }
+  .pilar-card.peach::before  { background: var(--peach); }
+  .pilar-card.sky::before    { background: var(--sky); }
+  .pilar-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.08); }
+  .pilar-num { font-family:'Playfair Display',serif; font-size: 3rem; color: var(--cream2); font-weight: 700; line-height: 1; }
+  .pilar-card h3 { font-family:'Playfair Display',serif; font-size: 1.3rem; color: var(--text); }
+  .pilar-card p { font-size: .9rem; color: var(--text-md); line-height: 1.7; }
+  .pilar-tag {
+    display: inline-block; padding: .3rem .8rem; border-radius: 100px;
+    font-size: .75rem; font-weight: 500; letter-spacing: .06em;
+    margin-top: auto;
+  }
+  .pilar-card.green .pilar-tag { background: var(--sage-lt); color: var(--sage-dk); }
+  .pilar-card.peach .pilar-tag { background: var(--peach-lt); color: #8B5E3C; }
+  .pilar-card.sky   .pilar-tag { background: var(--sky-lt);   color: #3A6E84; }
+
+  /* ── TIMELINE ── */
+  #jornada { padding: 7rem 4rem; }
+  .jornada-grid { display: grid; grid-template-columns: 1fr 3fr; gap: 3rem; align-items: start; }
+  .timeline { position: relative; padding-left: 2rem; }
+  .tl-line { position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; background: var(--sage-lt); }
+  .tl-item { position: relative; margin-bottom: 2.5rem; }
+  .tl-dot {
+    position: absolute; left: -2.55rem; top: .35rem;
+    width: 12px; height: 12px; border-radius: 50%;
+    border: 2px solid var(--sage-dk); background: var(--cream);
+    transition: background .3s;
+  }
+  .tl-item:hover .tl-dot { background: var(--sage-dk); }
+  .tl-year { font-size: .75rem; font-weight: 500; color: var(--sage-dk); letter-spacing: .1em; margin-bottom: .3rem; }
+  .tl-item h4 { font-family:'Playfair Display',serif; font-size: 1.1rem; margin-bottom: .3rem; }
+  .tl-item p { font-size: .87rem; color: var(--text-md); line-height: 1.6; }
+
+  /* ── DESTAQUES ── */
+  #destaques { padding: 7rem 4rem; background: var(--peach-lt); }
+  .dest-header { text-align: center; max-width: 580px; margin: 0 auto 4rem; }
+  .dest-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; }
+  .dest-card {
+    background: var(--white); border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--cream2);
+    display: flex; flex-direction: column;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .dest-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,.09); }
+  .dest-img {
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .dest-img.sage  { background: var(--sage-lt); }
+  .dest-img.peach { background: var(--peach-lt); }
+  .dest-img.sky   { background: var(--sky-lt); }
+  .dest-img.amber { background: var(--amber-lt); }
+  .dest-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+  .dest-body h3 { font-family:'Playfair Display',serif; font-size: 1.2rem; margin-bottom: .6rem; }
+  .dest-body p { font-size: .88rem; color: var(--text-md); line-height: 1.65; flex: 1; }
+  .dest-link {
+    display: inline-flex; align-items: center; gap: .4rem;
+    margin-top: 1rem; font-size: .83rem; font-weight: 500;
+    color: var(--sage-dk); text-decoration: none;
+    transition: gap .2s;
+  }
+  .dest-link:hover { gap: .7rem; }
+  .dest-link::after { content: '→'; }
+
+  /* ── CTA ── */
+  #contato {
+    padding: 7rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .cta-text .section-title { max-width: 420px; }
+  .cta-text p { color: var(--text-md); line-height: 1.8; max-width: 420px; margin-top: 1rem; }
+  .cta-form {
+    background: var(--white); border-radius: 24px; padding: 2.5rem;
+    border: 1px solid var(--cream2);
+    box-shadow: 0 8px 40px rgba(110,142,96,.10);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: .4rem; }
+  .form-group label { font-size: .8rem; font-weight: 500; color: var(--text-md); letter-spacing: .04em; }
+  .form-group input, .form-group textarea, .form-group select {
+    background: var(--cream); border: 1px solid var(--cream2);
+    border-radius: 10px; padding: .75rem 1rem;
+    font-family: 'DM Sans', sans-serif; font-size: .9rem; color: var(--text);
+    outline: none; transition: border-color .2s, box-shadow .2s;
+    resize: vertical;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--sage-dk);
+    box-shadow: 0 0 0 3px rgba(110,142,96,.15);
+  }
+  .form-group.full { grid-column: 1/-1; }
+  .form-submit {
+    width: 100%; background: var(--sage-dk); color: var(--white);
+    border: none; border-radius: 100px; padding: .9rem;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+    cursor: pointer; margin-top: 1rem;
+    transition: background .2s, transform .15s;
+  }
+  .form-submit:hover { background: var(--text); transform: scale(1.02); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,.6);
+    padding: 3rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: .85rem;
+  }
+  .footer-logo { font-family:'Playfair Display',serif; color: var(--amber); font-size: 1.1rem; }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { color: rgba(255,255,255,.5); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--amber); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    nav ul { display: none; }
+    #hero, #sobre, #contato { grid-template-columns: 1fr; padding: 5rem 2rem 2rem; }
+    #numbers { grid-template-columns: repeat(2,1fr); padding: 2rem; }
+    .pilares-grid { grid-template-columns: 1fr; padding: 0 2rem; }
+    #pilares, #jornada, #destaques { padding: 5rem 2rem; }
+    .jornada-grid { grid-template-columns: 1fr; }
+    .dest-grid { grid-template-columns: 1fr; padding: 0 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Agro<span>Forte</span></div>
+  <ul>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#pilares">Pilares</a></li>
+    <li><a href="#jornada">Jornada</a></li>
+    <li><a href="#destaques">Projetos</a></li>
+    <li><a href="#contato" class="nav-cta">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-shapes">
+    <div class="hero-blob blob1"></div>
+    <div class="hero-blob blob2"></div>
+    <div class="hero-blob blob3"></div>
+  </div>
+
+  <div class="hero-text">
+    <div class="hero-tag">Agro · Sustentabilidade · Futuro</div>
+    <h1>Agro Forte,<br><em>Futuro</em><br>Sustentável</h1>
+    <p>Equilíbrio entre produção e meio ambiente — cultivando hoje o campo que alimentará amanhã, com responsabilidade e inovação.</p>
+    <div class="hero-btns">
+      <a href="#pilares" class="btn-primary">Conheça os Pilares</a>
+      <a href="#sobre" class="btn-secondary">Nossa Missão</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <svg class="hero-illustration" viewBox="0 0 520 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sky -->
+      <rect width="520" height="480" rx="32" fill="#DFF0D2"/>
+      <!-- Sun -->
+      <circle cx="390" cy="90" r="48" fill="#FAE8B0" opacity=".9"/>
+      <circle cx="390" cy="90" r="36" fill="#E8C46A" opacity=".8"/>
+      <!-- Clouds -->
+      <ellipse cx="100" cy="100" rx="55" ry="28" fill="white" opacity=".7"/>
+      <ellipse cx="140" cy="95" rx="45" ry="30" fill="white" opacity=".8"/>
+      <ellipse cx="75" cy="108" rx="35" ry="22" fill="white" opacity=".6"/>
+      <!-- Ground -->
+      <path d="M0 310 Q130 290 260 310 Q390 330 520 305 L520 480 L0 480Z" fill="#B7C9A8"/>
+      <path d="M0 340 Q130 315 260 335 Q390 355 520 330 L520 480 L0 480Z" fill="#6E8E60"/>
+      <!-- Far hills -->
+      <path d="M0 330 Q60 280 130 305 Q200 330 260 300 Q320 270 400 295 Q460 315 520 300 L520 480 L0 480Z" fill="#9AB88A" opacity=".4"/>
+      <!-- Wheat field strips -->
+      <rect x="30" y="360" width="460" height="8" rx="4" fill="#E8C46A" opacity=".6"/>
+      <rect x="30" y="378" width="460" height="6" rx="3" fill="#E8C46A" opacity=".4"/>
+      <rect x="30" y="392" width="460" height="6" rx="3" fill="#E8C46A" opacity=".3"/>
+      <!-- Big Tree left -->
+      <rect x="68" y="250" width="14" height="80" rx="7" fill="#6E8E60"/>
+      <ellipse cx="75" cy="240" rx="38" ry="44" fill="#B7C9A8"/>
+      <ellipse cx="75" cy="225" rx="28" ry="34" fill="#9AB88A"/>
+      <!-- Small tree -->
+      <rect x="138" y="285" width="10" height="50" rx="5" fill="#6E8E60"/>
+      <ellipse cx="143" cy="277" rx="26" ry="30" fill="#B7C9A8"/>
+      <!-- Windmill -->
+      <rect x="310" y="200" width="10" height="120" rx="5" fill="#D3C8B4"/>
+      <circle cx="315" cy="200" r="8" fill="#B7C9A8"/>
+      <!-- blades -->
+      <rect x="313" y="160" width="4" height="38" rx="2" fill="#DFF0D2" transform="rotate(0 315 200)"/>
+      <rect x="313" y="160" width="4" height="38" rx="2" fill="#DFF0D2" transform="rotate(90 315 200)"/>
+      <rect x="313" y="160" width="4" height="38" rx="2" fill="#DFF0D2" transform="rotate(180 315 200)"/>
+      <rect x="313" y="160" width="4" height="38" rx="2" fill="#DFF0D2" transform="rotate(270 315 200)"/>
+      <!-- House/barn -->
+      <rect x="370" y="295" width="90" height="60" rx="4" fill="#F2C8A5"/>
+      <polygon points="365,295 460,295 415,255" fill="#E8A87A"/>
+      <rect x="398" y="320" width="24" height="35" rx="3" fill="#6E8E60"/>
+      <rect x="380" y="308" width="16" height="14" rx="2" fill="#A8C8D8"/>
+      <rect x="432" y="308" width="16" height="14" rx="2" fill="#A8C8D8"/>
+      <!-- Tractor hint -->
+      <rect x="200" y="335" width="60" height="30" rx="8" fill="#F2C8A5"/>
+      <circle cx="215" cy="368" r="12" fill="#6E8E60"/>
+      <circle cx="250" cy="368" r="10" fill="#6E8E60"/>
+      <rect x="245" y="318" width="22" height="22" rx="4" fill="#E8A87A"/>
+      <!-- Solar panels (ESG) -->
+      <rect x="420" y="340" width="18" height="12" rx="2" fill="#A8C8D8" opacity=".9"/>
+      <rect x="442" y="340" width="18" height="12" rx="2" fill="#A8C8D8" opacity=".9"/>
+      <rect x="420" y="356" width="18" height="12" rx="2" fill="#A8C8D8" opacity=".9"/>
+      <rect x="442" y="356" width="18" height="12" rx="2" fill="#A8C8D8" opacity=".9"/>
+      <!-- Leaf accent -->
+      <path d="M460 160 Q490 130 510 150 Q490 180 460 160Z" fill="#B7C9A8"/>
+      <line x1="460" y1="160" x2="498" y2="148" stroke="#6E8E60" stroke-width="1.5"/>
+      <!-- Water drops (irrigation) -->
+      <circle cx="170" cy="320" r="4" fill="#A8C8D8" opacity=".7"/>
+      <circle cx="182" cy="315" r="3" fill="#A8C8D8" opacity=".5"/>
+      <circle cx="194" cy="322" r="4" fill="#A8C8D8" opacity=".7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<div id="numbers">
+  <div class="num-card reveal">
+    <div class="value">33M</div>
+    <div class="label">Hectares certificados sustentáveis</div>
+  </div>
+  <div class="num-card reveal">
+    <div class="value">40%</div>
+    <div class="label">Redução no uso de agroquímicos</div>
+  </div>
+  <div class="num-card reveal">
+    <div class="value">1200+</div>
+    <div class="label">Propriedades parceiras</div>
+  </div>
+  <div class="num-card reveal">
+    <div class="value">2050</div>
+    <div class="label">Meta carbono neutro</div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="reveal">
+    <div class="section-tag">Nossa Missão</div>
+    <h2 class="section-title">O campo que alimenta<br>não pode destruir o que <em>sustenta</em></h2>
+    <p class="section-body">Acreditamos que agricultura de alta performance e responsabilidade ambiental não são opostos — são parceiros. Nossa missão é provar, com dados e prática, que o produtor rural pode ser o maior guardião da natureza.</p>
+    <div class="about-features">
+      <div class="feat-row">
+        <div class="feat-icon green">🌱</div>
+        <div class="feat-text">
+          <strong>Rastreabilidade Total</strong>
+          <span>Do campo à mesa, cada etapa documentada com tecnologia de ponta.</span>
+        </div>
+      </div>
+      <div class="feat-row">
+        <div class="feat-icon peach">☀️</div>
+        <div class="feat-text">
+          <strong>Energia Renovável no Campo</strong>
+          <span>Solar e eólica integradas às operações agropecuárias.</span>
+        </div>
+      </div>
+      <div class="feat-row">
+        <div class="feat-icon sky">💧</div>
+        <div class="feat-text">
+          <strong>Gestão Inteligente da Água</strong>
+          <span>Irrigação de precisão reduzindo desperdício em até 60%.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual reveal">
+    <div class="about-card-main">
+      <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%">
+        <rect width="400" height="400" fill="#DFF0D2"/>
+        <!-- circular chart / dial -->
+        <circle cx="200" cy="200" r="130" fill="white" opacity=".5"/>
+        <circle cx="200" cy="200" r="100" fill="none" stroke="#B7C9A8" stroke-width="16"/>
+        <circle cx="200" cy="200" r="100" fill="none" stroke="#6E8E60" stroke-width="16"
+          stroke-dasharray="502" stroke-dashoffset="125" stroke-linecap="round"
+          transform="rotate(-90 200 200)"/>
+        <!-- icon center -->
+        <text x="200" y="188" text-anchor="middle" font-family="serif" font-size="44" fill="#6E8E60">🌿</text>
+        <text x="200" y="218" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" fill="#4E5E3A" font-weight="500">75% da meta</text>
+        <text x="200" y="234" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#7A8C6A">atingida em 2024</text>
+        <!-- small dots around -->
+        <circle cx="200" cy="70" r="8" fill="#E8C46A"/>
+        <circle cx="312" cy="140" r="6" fill="#F2C8A5"/>
+        <circle cx="320" cy="270" r="7" fill="#A8C8D8"/>
+        <circle cx="200" cy="335" r="9" fill="#B7C9A8"/>
+        <circle cx="88" cy="270" r="6" fill="#F2C8A5"/>
+        <circle cx="85" cy="140" r="7" fill="#A8C8D8"/>
+      </svg>
+      <div class="about-card-badge" style="position:absolute;bottom:1.5rem;right:1.5rem;">
+        <span class="dot"></span> Atualizado em tempo real
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILARES -->
+<section id="pilares">
+  <div class="pilares-header reveal">
+    <div class="section-tag">Nossos Pilares</div>
+    <h2 class="section-title">Três forças que movem o <em>futuro</em> do agro</h2>
+  </div>
+  <div class="pilares-grid">
+    <div class="pilar-card green reveal">
+      <div class="pilar-num">01</div>
+      <h3>Produção Regenerativa</h3>
+      <p>Técnicas que restauram o solo enquanto produzem. Plantio direto, rotação de culturas e bioinsumos como base da nova agricultura.</p>
+      <span class="pilar-tag">Solo · Carbono · Biodiversidade</span>
+    </div>
+    <div class="pilar-card peach reveal">
+      <div class="pilar-num">02</div>
+      <h3>Tecnologia de Precisão</h3>
+      <p>Drones, sensores IoT e inteligência artificial orientando cada decisão no campo — menos desperdício, mais eficiência.</p>
+      <span class="pilar-tag">Agtech · IA · Dados</span>
+    </div>
+    <div class="pilar-card sky reveal">
+      <div class="pilar-num">03</div>
+      <h3>Mercados Verdes</h3>
+      <p>Créditos de carbono, certificações ESG e acesso preferencial a compradores que valorizam a origem responsável.</p>
+      <span class="pilar-tag">ESG · Carbono · Mercado</span>
+    </div>
+  </div>
+</section>
+
+<!-- JORNADA -->
+<section id="jornada">
+  <div class="jornada-grid">
+    <div class="reveal">
+      <div class="section-tag">Nossa Jornada</div>
+      <h2 class="section-title">Do plantio ao <em>impacto</em></h2>
+      <p class="section-body" style="margin-top:1rem">Cada fase da produção pode ser também uma oportunidade de regeneração.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-line"></div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">FASE 01 — Diagnóstico</div>
+        <h4>Análise do Solo e do Território</h4>
+        <p>Mapeamento completo da propriedade com sensoriamento remoto e análise laboratorial para entender o ponto de partida.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">FASE 02 — Planejamento</div>
+        <h4>Desenho do Plano Sustentável</h4>
+        <p>Equipe multidisciplinar cria um plano de transição personalizado com metas claras e retorno financeiro projetado.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">FASE 03 — Implementação</div>
+        <h4>Práticas Regenerativas em Campo</h4>
+        <p>Introdução gradual de técnicas como integração lavoura-pecuária-floresta, cobertura de solo e adubação orgânica.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">FASE 04 — Certificação</div>
+        <h4>Acesso a Mercados Premium</h4>
+        <p>Certificações nacionais e internacionais que abrem portas para compradores exigentes e preços diferenciados.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">FASE 05 — Escala</div>
+        <h4>Expansão e Legado</h4>
+        <p>Com resultados comprovados, o modelo se expande para outras propriedades e cria um legado de prosperidade real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTAQUES -->
+<section id="destaques">
+  <div class="dest-header reveal">
+    <div class="section-tag">Projetos em Destaque</div>
+    <h2 class="section-title">Iniciativas que <em>transformam</em> o campo</h2>
+  </div>
+  <div class="dest-grid">
+    <div class="dest-card reveal">
+      <div class="dest-img sage">🌾</div>
+      <div class="dest-body">
+        <h3>Cerrado Vivo</h3>
+        <p>Programa de recuperação de vegetação nativa em propriedades do cerrado brasileiro, aliando produção de grãos à preservação do bioma.</p>
+        <a class="dest-link" href="#">Saiba mais</a>
+      </div>
+    </div>
+    <div class="dest-card reveal">
+      <div class="dest-img peach">🐄</div>
+      <div class="dest-body">
+        <h3>Pecuária de Baixo Carbono</h3>
+        <p>Integração lavoura-pecuária-floresta (ILPF) reduzindo emissões de metano e ampliando a renda por hectare ao mesmo tempo.</p>
+        <a class="dest-link" href="#">Saiba mais</a>
+      </div>
+    </div>
+    <div class="dest-card reveal">
+      <div class="dest-img sky">💧</div>
+      <div class="dest-body">
+        <h3>Água para Todos</h3>
+        <p>Recomposição de matas ciliares e implementação de cisternas inteligentes garantindo água limpa para o campo e para as cidades.</p>
+        <a class="dest-link" href="#">Saiba mais</a>
+      </div>
+    </div>
+    <div class="dest-card reveal">
+      <div class="dest-img amber">☀️</div>
+      <div class="dest-body">
+        <h3>Agrofotovoltaico</h3>
+        <p>Painéis solares instalados sobre lavouras gerando energia limpa sem comprometer a produção agrícola — o futuro já está no campo.</p>
+        <a class="dest-link" href="#">Saiba mais</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="cta-text reveal">
+    <div class="section-tag">Faça Parte</div>
+    <h2 class="section-title">Pronto para transformar sua <em>propriedade</em>?</h2>
+    <p>Entre em contato com nossa equipe e descubra como seu agronegócio pode ser ainda mais produtivo, rentável e responsável com o futuro.</p>
+    <div style="margin-top:2rem;display:flex;flex-direction:column;gap:.8rem;">
+      <div style="display:flex;align-items:center;gap:.8rem;font-size:.9rem;color:var(--text-md)">
+        <span style="font-size:1.2rem">📍</span> Curitiba, Paraná · Brasil
+      </div>
+      <div style="display:flex;align-items:center;gap:.8rem;font-size:.9rem;color:var(--text-md)">
+        <span style="font-size:1.2rem">📧</span> contato@agroforte.com.br
+      </div>
+      <div style="display:flex;align-items:center;gap:.8rem;font-size:.9rem;color:var(--text-md)">
+        <span style="font-size:1.2rem">🌐</span> Atendemos todo o território nacional
+      </div>
+    </div>
+  </div>
+  <div class="cta-form reveal">
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:1.5rem;color:var(--text)">Fale Conosco</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nome</label>
+        <input type="text" placeholder="Seu nome">
+      </div>
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" placeholder="seu@email.com">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Telefone</label>
+        <input type="tel" placeholder="(00) 00000-0000">
+      </div>
+      <div class="form-group">
+        <label>Área de interesse</label>
+        <select>
+          <option>Selecione…</option>
+          <option>Produção Regenerativa</option>
+          <option>Tecnologia de Precisão</option>
+          <option>Mercados Verdes / ESG</option>
+          <option>Energia Solar no Campo</option>
+          <option>Gestão da Água</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group full">
+        <label>Mensagem</label>
+        <textarea rows="4" placeholder="Conta um pouco sobre sua propriedade e o que você busca…"></textarea>
+      </div>
+    </div>
+    <button class="form-submit" onclick="this.textContent='Mensagem enviada ✓';this.style.background='#4E5E3A'">Enviar Mensagem</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AgroForte · Futuro Sustentável</div>
+  <div class="footer-links">
+    <a href="#sobre">Missão</a>
+    <a href="#pilares">Pilares</a>
+    <a href="#destaques">Projetos</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <span>© 2025 AgroForte. Todos os direitos reservados.</span>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Windmill spin
+  const blades = document.querySelectorAll('[transform^="rotate"]');
+  let angle = 0;
+  setInterval(() => {
+    angle += 1.5;
+    blades.forEach((b, i) => {
+      const base = i * 90;
+      b.setAttribute('transform', `rotate(${base + angle} 315 200)`);
+    });
+  }, 30);
+</script>
+</body>
+</html>
